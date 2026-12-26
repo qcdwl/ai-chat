@@ -157,6 +157,7 @@ npm run start
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
+| 启动直接抛 `平台模式需要基础域名，请设置环境变量 FORCE_AUTHN_INNERAPI_DOMAIN` | 平台运行时环境未就绪，`PlatformModule` 拿不到平台域名 | 这是**只有平台内才能跑**的典型报错。走路线 A（`env-pull` 后启动），或按路线 B 替换平台能力 |
 | `npm install` 报 404 / 找不到包 | 镜像不对 | `npm config set registry https://registry.npmmirror.com` |
 | 启动即报 `PG_DATABASE` 相关错误 | 数据库连接未注入 | 路线 A 重跑 `env-pull`；路线 B 完成上面第 1 步 |
 | 端口占用 `EADDRINUSE` | 3000 / 8080 被占 | 改 `.env` 里 `SERVER_PORT` / `CLIENT_DEV_PORT` |

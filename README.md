@@ -211,6 +211,10 @@ ai-chat/
 2. **想在自己服务器跑**：需要自建 PostgreSQL 并把 `server/modules/ai/*.service.ts` 里的 `PG_DATABASE` 注入换成自己的 Drizzle 连接；同时把 `FileService` 换成自建存储。**这部分需要改代码，不是改个环境变量就行**。
 
 > 所以：下载源码 ≠ 立刻拥有一个能对话的站点。你还需要 **一个 PostgreSQL、一套文件存储、以及至少一家 AI 服务商的 API Key**。
+>
+> 实测佐证：在没有任何平台环境变量的纯本地环境执行 `nest start`，会直接抛
+> `平台模式需要基础域名，请设置环境变量 FORCE_AUTHN_INNERAPI_DOMAIN` 并退出。
+> 这不是配置漏填，而是必须由平台注入的运行环境。
 
 ---
 
