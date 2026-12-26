@@ -164,6 +164,28 @@ npm run start
 | 前台模型列表为空 | 没有已启用的模型 | 后台「API 与模型」启用至少一个 |
 | 绘画一直 running | 上游慢或轮询失败 | 看后台调用日志；确认 `apiStyle` 与模型匹配 |
 | 图片打不开 | `FileService` 不可达 | 检查存储域名 / 权限；看转存错误日志 |
+| Windows 上 `npm run dev` / `npm run build` 报 `'NODE_ENV' 不是内部或外部命令` | 脚本里用了 Unix 的行内变量写法 `NODE_ENV=production vite build`，cmd / PowerShell 不认 | 见下面「Windows 用户的两种解法」 |
+
+### Windows 用户的两种解法
+
+**解法一：用 Git Bash（推荐）**
+
+装了 Git for Windows 就有 Git Bash，在其中执行 `npm run dev` / `npm run build`，与 macOS / Linux 完全一致。
+
+**解法二：在 PowerShell 里手动设置环境变量后直接调用**
+
+```powershell
+# 前端生产构建
+$env:NODE_ENV='production'; npx vite build --config vite.config.ts
+
+# 后端生产构建
+$env:NODE_ENV='production'; npx nest build
+
+# 前端开发服务器
+$env:NODE_ENV='development'; npx vite --config vite.config.ts
+```
+
+> 已实测：`npm install`、`npm run type:check`（前后端）、`$env:NODE_ENV='production'; npx vite build` 在 Windows + Node 22 下均可正常完成。
 | Windows 上 `npm run dev` 报 sh 脚本错误 | `dev` 指向 shell 脚本 | 用 `npm run dev:server` 与 `npm run dev:client` 分别启动 |
 
 ---

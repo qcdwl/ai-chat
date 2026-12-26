@@ -411,6 +411,15 @@ npm run start
 **Q10：管理员会被次数限制吗？**
 不会。管理员跳过每日问答 / 绘画上限、单用户额度、单模型限额、全站调用与成本上限、并发限制，直接用 token；但用量与调用日志照常记录。
 
+**Q11：Windows 下 `npm run build` 报 `'NODE_ENV' 不是内部或外部命令`？**
+脚本里用了 Unix 的行内变量写法，cmd / PowerShell 不支持。用 Git Bash 执行即可，或手动设变量后直接调用：
+
+```powershell
+$env:NODE_ENV='production'; npx vite build --config vite.config.ts
+```
+
+详见 [`docs/installation.md`](docs/installation.md#windows-用户的两种解法)。
+
 ---
 
 ## 安全说明
