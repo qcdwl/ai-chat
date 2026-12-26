@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /settings
+Disallow: /chat
+Disallow: /draw
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /api/
