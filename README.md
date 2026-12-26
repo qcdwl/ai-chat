@@ -207,7 +207,7 @@ ai-chat/
 
 结论：
 
-1. **想在平台上跑（推荐）**：在妙搭里打开该应用（或按 [AI问答工作台-复刻指令] 重新生成同款），`npm run dev` 会自动 `lark-cli apps +env-pull` 拉取平台凭证到 `.env.local`，前后端一次起来，所有功能可用。
+1. **想在平台上跑（推荐）**：在妙搭里打开该应用，`npm run dev` 会自动 `lark-cli apps +env-pull` 拉取平台凭证到 `.env.local`，前后端一次起来，所有功能可用。
 2. **想在自己服务器跑**：需要自建 PostgreSQL 并把 `server/modules/ai/*.service.ts` 里的 `PG_DATABASE` 注入换成自己的 Drizzle 连接；同时把 `FileService` 换成自建存储。**这部分需要改代码，不是改个环境变量就行**。
 
 > 所以：下载源码 ≠ 立刻拥有一个能对话的站点。你还需要 **一个 PostgreSQL、一套文件存储、以及至少一家 AI 服务商的 API Key**。
